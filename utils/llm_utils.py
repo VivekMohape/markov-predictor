@@ -162,8 +162,9 @@ def universal_predictor(user_text):
             raise ValueError("Missing states or current_state in JSON.")
 
         # 2️⃣ Predict next state using Markov logic
-        matrix = markov_model.build_uniform_matrix(states)
-        pred = markov_model.predict_next_state(states, matrix, current, text=user_text, deterministic=True)
+        matrix = markov_model.build_progression_matrix(states)
+        pred = markov_model.predict_next_state(states, matrix, current, text=user_text, deterministic=True,
+            domain=parsed.get("domain"))
         next_state = pred.get("next_state", states[-1])
 
         # 3️⃣ Generate explanation

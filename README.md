@@ -91,7 +91,7 @@ Although this transition appears to move backward, it represents a strategic lea
 
 ## Why Backward Transitions Occur
 
-The model sometimes predicts a "backward" move (for example, from Senior Engineer to Student) when the text emphasizes **learning, research, or exploration** over advancement or leadership.
+The model sometimes predicts a "backward" move (for example, from Senior Engineer to Student) when a career input states a plan to return to **study or research**.
 This behavior is intentional and reflects real-world scenarios such as:
 
 * Professionals taking sabbaticals for academic growth
@@ -99,7 +99,7 @@ This behavior is intentional and reflects real-world scenarios such as:
 * Entrepreneurs transitioning back to structured learning environments
 * Career changers acquiring foundational skills in a new field
 
-In such cases, the Markov component interprets intent words like *pursue, learn, study, research, explore* as a temporary regression for long-term advancement.
+In such cases, the Markov component looks for a stated plan such as "I want to pursue a PhD" and steps back one state. In every other case it moves forward to the next state. The transition weights are a fixed prior, not learned from data.
 The LLM then generates an explanation clarifying why that backward transition still represents meaningful forward progress.
 
 ---
